@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xellens Agency – Vår nya hemsida lanseras 2027</title>
+<meta name="description" content="Xellens Agency är en digitalbyrå i Helsingborg. Vår nya hemsida lanseras 2027. Kontakta oss redan i dag för att prata om ditt projekt.">
+<meta name="theme-color" content="#f4f7ff">
+<link rel="icon" href="/lansering/icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7ff;color:#060c24;font:16px Arial,Helvetica,sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate}
+header,footer,.logo,a{display:flex;align-items:center}
+header,footer{margin:0 6vw;justify-content:space-between;padding:clamp(22px,4vh,48px) 0}
+.logo{font-size:clamp(23px,2.1vw,38px);letter-spacing:-.06em;gap:.45em}
+svg{width:1.55em;fill:#123bff}
+small{font-size:clamp(11px,.88vw,16px);font-weight:bold;letter-spacing:.13em;text-transform:uppercase}
+main{flex:1;display:grid;align-content:center;padding:4vh 6vw}
+.art{position:absolute;inset:0;z-index:-1;background:url(/lansering/glass.webp) right center/100% auto no-repeat;mask-image:linear-gradient(transparent,#000 16%,#000 85%,transparent);height:min(100%,56.25vw);margin:auto}
+h1{font-size:clamp(44px,6.15vw,132px);line-height:.98;letter-spacing:-.075em;margin:0}
+b{display:block;color:#123bff;font-size:1.58em;letter-spacing:-.085em}
+p{max-width:37vw;font-size:clamp(17px,1.35vw,25px);line-height:1.48;color:#334260;margin:1.35em 0}
+a{background:#123bff;color:white;font-weight:bold;text-decoration:none;gap:25px;border-radius:12px;width:fit-content;padding:17px 23px;transition:.25s}
+a:hover{background:#061a94;transform:translateY(-3px)}
+footer{border-top:1px solid #060c2426;font-size:14px;gap:12px}
+@media(prefers-reduced-motion:no-preference){main{animation:appear .75s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px)}}}
+@media(max-width:750px){
+header small{display:none}header{justify-content:center}main{padding:16px 6vw 0;text-align:center}
+h1{font-size:11.2vw}p{max-width:420px;margin:18px auto}a{margin:auto;padding:15px 20px}
+.art{position:relative;grid-row:5;width:100vw;margin:0 -6vw;height:min(75vw,380px);background-size:auto 103%;background-position:calc(50% - min(33vw,167px)) center}
+footer{flex-direction:column;padding:18px 0;font-size:13px}footer small{letter-spacing:.08em}
+}
+
+h1{font-size:min(5.5vw,9vh)}
+.clock{margin-top:24px;width:min(39vw,510px)}
+time{font-size:13px;font-weight:600;color:#334260}
+#timer{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(5px,1vw,12px);margin-top:10px}
+#timer div{background:#ffffffba;border:1px solid #dce5fc;box-shadow:0 6px 16px #16368908;padding:12px 0;border-radius:14px;text-align:center}
+#timer strong{display:block;color:#123bff;font-size:clamp(27px,3vw,42px);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+#timer span{font-size:clamp(11px,1vw,14px);color:#334260}
+@media(max-width:750px){h1{font-size:10vw}.clock{margin:18px auto 0;width:min(88vw,420px)}#timer div{padding:9px 0}}
+
+.note{position:absolute;right:7%;bottom:14%;width:max-content;max-width:37vw;z-index:2;filter:drop-shadow(0 10px 24px #06208228)}
+.note summary{cursor:pointer;list-style:none;background:#123bff;color:white;border-radius:22px 22px 4px 22px;padding:17px 20px;font-weight:bold}
+.note summary::-webkit-details-marker{display:none}
+.note summary:after{content:"＋";margin-left:16px}
+.note[open] summary:after{content:"×"}
+.note[open]{width:350px;background:white;border-radius:22px}
+.note[open] summary{border-radius:22px 22px 0 0}
+.note p{margin:0;padding:20px;max-width:none;font-size:16px;text-align:left}
+.note summary:focus-visible{outline:3px solid #060c24;outline-offset:4px}
+@media(max-width:750px){.note{position:relative;max-width:88vw;inset:auto;margin:-35px auto 26px;grid-row:6}.note summary{font-size:15px}}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 100 74" aria-hidden="true"><path d="M0 74h31l29-35H29zM40 35h30L99 0H69z"/></svg>Xellens Agency</div><small>Digitalbyrå i Helsingborg</small></header>
+<main>
+<h1>Vår nya hemsida<br>lanseras <b>2027.</b></h1>
+<div class="clock">
+<time datetime="2027-01-01T00:00:00+01:00">1 januari 2027 · kl. 00.00 svensk tid</time>
+<div id="timer" role="timer" aria-label="Tid kvar till lansering"></div>
+</div>
+<p>Har du en idé för din webbplats, app eller grafiska profil? Vi tar emot nya projekt redan nu.</p>
+<a href="mailto:info@xellensagency.se?subject=Projektf%C3%B6rfr%C3%A5gan">Kontakta oss <span aria-hidden="true">↗</span></a>
+<div class="art" aria-hidden="true"></div>
+<details class="note"><summary>Känner du igen oss?</summary><p>Vi har bytt logotyp! Det silverfärgade X:et har fått ge plats åt två blå diagonaler. Du kommer att se dem både här på webben och i vår appikon. Vi heter fortfarande Xellens Agency, och du når oss precis som vanligt.</p></details>
+</main>
+<footer><small>Beyond Digital. Built for Tomorrow.</small><span>xellensagency.com</span></footer>
+<script>
+const clock=document.querySelector('.clock')
+const target=Date.parse(clock.querySelector('time').dateTime)
+const units=['Dagar','Timmar','Minuter','Sekunder'].map(label=>{
+ const box=document.createElement('div')
+ const value=document.createElement('strong')
+ const name=document.createElement('span')
+ name.textContent=label
+ box.append(value,name)
+ document.getElementById('timer').append(box)
+ return value
+})
+const note=document.querySelector('.note')
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&note.open){note.open=false;note.querySelector('summary').focus()}})
+let scheduled
+function tick(){
+ clearTimeout(scheduled)
+ const ms=target-Date.now()
+ if(ms<=0){
+  clock.hidden=true
+  document.querySelector('h1').innerHTML='Välkommen till<br><b>Xellens Agency</b>'
+  document.querySelector('h1 b').style.fontSize='1em'
+  document.title='Xellens Agency – Digitalbyrå i Helsingborg'
+  return
+ }
+ const seconds=Math.ceil(ms/1000)
+ const values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60]
+ units.forEach((unit,i)=>unit.textContent=String(values[i]).padStart(2,'0'))
+ scheduled=setTimeout(tick,ms%1000||1000)
+}
+tick()
+document.addEventListener('visibilitychange',tick)
+</script></body></html>
