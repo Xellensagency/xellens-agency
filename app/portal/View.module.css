@@ -1,0 +1,35 @@
+.portal{color-scheme:light;min-height:100svh;background:#f4f7fc;color:#060c24;font:15px/1.5 Arial,sans-serif;overflow-wrap:anywhere;--blue:#123bff}
+.portal header,.portal nav,.portal a,.portal button,.portal h2,.portal footer,.links,.line{display:flex;align-items:center;gap:10px}
+.portal header,.portal footer,.line{justify-content:space-between}
+.portal header{background:white;border-bottom:1px solid #e1e8f4;padding:18px 6vw}
+.portal svg{width:18px;height:18px;flex-shrink:0}
+.portal a,.portal button{font:600 14px Arial,sans-serif;color:var(--blue);text-decoration:none;width:fit-content}
+.portal a:hover{text-decoration:underline}
+.portal .logo{font-size:25px;font-weight:400;color:#060c24;letter-spacing:-1.5px}
+.logo svg{width:40px;height:32px;fill:var(--blue)}
+.portal button,.portal nav a{padding:12px 15px;border:none;border-radius:10px;color:#42516d;background:none;cursor:pointer}
+.portal nav a[aria-current],.portal button:hover{background:#edf2ff;color:var(--blue)}
+.wrap{width:min(88%,1240px);margin:auto;padding:36px 0}
+.hero,.box{border:1px solid #e0e7f2;border-radius:22px;background:white;box-shadow:0 10px 24px #0e286005;padding:30px}
+.hero{background:#edf2ff url('/lansering/glass.webp') right 48% / 74% auto no-repeat;box-shadow:inset 30vw 0 70px #eff4ff;padding:42px}
+.hero>*{max-width:51%}
+.portal small{display:block;color:var(--blue);font-weight:bold;text-transform:uppercase;font-size:11px;letter-spacing:1.5px}
+.portal h1{font-size:clamp(38px,4vw,60px);letter-spacing:-.065em;font-weight:700;line-height:1.04;margin:14px 0}
+.portal p,.portal footer{color:#4a5971;margin:8px 0 18px;font-size:15px}
+.portal b,.portal h2 svg{color:var(--blue)}
+.portal .cta{background:var(--blue);color:white;padding:14px 22px;border-radius:10px;margin-top:22px}
+.grid,.single{display:grid;gap:24px;margin:26px 0;align-items:start}
+.grid{grid-template-columns:1fr 1fr}
+.box{min-width:0}
+.portal h2{font-size:24px;letter-spacing:-1px;font-weight:700;margin:0 0 16px}
+.portal h2 b{background:#edf2ff;border-radius:20px;padding:4px 11px;font-size:14px;margin-left:auto}
+.portal article{border-top:1px solid #e3eaf5;padding:20px 0}
+.portal article small{font-size:10px;letter-spacing:1px;color:#586b87}
+.portal h3{margin:5px 0;font-size:18px;letter-spacing:-.5px;font-weight:600;line-height:1.2}
+.portal time{flex:none;color:#405575;font-size:14px}
+.links,.portal footer{flex-wrap:wrap}
+.links{gap:20px}
+.links a:first-child{padding:12px;background:#edf2ff;border-radius:10px}
+.box>a{border-top:1px solid #e3eaf5;padding-top:18px;width:100%;justify-content:space-between}
+@media(max-width:940px){.portal header{flex-wrap:wrap}.portal nav{order:3;width:100%;justify-content:center}.grid{grid-template-columns:1fr}.hero{padding:24px}}
+@media(max-width:620px){.wrap{width:92%;padding:16px 0}.portal header{padding:10px 4vw}.portal .logo{font-size:20px}.portal nav{gap:2px;justify-content:space-between}.portal nav a{font-size:13px;padding:9px 7px}.portal nav svg{display:none}.hero{background-size:380px auto;background-position:right -80px bottom -36px;box-shadow:none;background-image:linear-gradient(180deg,#eff4ff 8%,transparent 42%),url('/lansering/glass.webp');padding:20px}.hero>*{max-width:100%}.hero p{max-width:62%}.box{padding:18px}.line{flex-wrap:wrap}.portal footer{font-size:13px}.portal button{padding:8px}.portal h2{font-size:21px}}
