@@ -1,3 +1,4 @@
+import AdminLogin from "../AdminLogin";
 import { headers } from "next/headers";
 import VorixLoginPage from "@/components/vorix/auth/VorixLoginPage";
 import CustomerLogin from "./CustomerLogin";
@@ -18,5 +19,6 @@ export async function generateMetadata() {
 }
 
 export default async function LoginPage() {
+  if ((await headers()).get("host")?.split(":")[0].toLowerCase() === "admin.xellensagency.com") return <AdminLogin />;
   return (await customerHost()) ? <CustomerLogin /> : <VorixLoginPage />;
 }
