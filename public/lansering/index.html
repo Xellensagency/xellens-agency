@@ -50,10 +50,29 @@ time{font-size:13px;font-weight:600;color:#334260}
 .note p{margin:0;padding:20px;max-width:none;font-size:16px;text-align:left}
 .note summary:focus-visible{outline:3px solid #060c24;outline-offset:4px}
 @media(max-width:750px){.note{position:relative;max-width:88vw;inset:auto;margin:-35px auto 26px;grid-row:6}.note summary{font-size:15px}}
+[hidden]{display:none!important}
+#fest{display:flex;align-items:center;text-align:left;background:#060c24;color:white;gap:14px;padding:0 18px 0 0;border-radius:18px;border:0;cursor:pointer;width:min(39vw,510px);margin:0 0 22px;box-shadow:0 10px 24px #102e751c;font:inherit;overflow:hidden}
+#fest img{width:82px;height:78px;object-fit:cover;object-position:center 40%}
+#fest strong{display:block;font-size:19px;letter-spacing:-.03em}
+#fest em{display:block;font:14px Arial;color:#c5d5ff;margin-top:4px}
+#fest span:last-child{margin-left:auto;font-size:22px}
+#fest:hover{background:#0b2056}
+#greeting{border:0;border-radius:22px;color:#060c24;padding:0;width:min(820px,93vw);max-height:90dvh}
+#greeting::backdrop{background:#040b23ac;backdrop-filter:blur(6px)}
+#greeting article{display:grid;grid-template-columns:38% 1fr;align-items:center}
+#greeting img{width:100%;display:block}
+#greeting section{padding:40px 32px}
+#greeting h2{margin:12px 0;font-size:36px;letter-spacing:-.055em}
+#greeting p{max-width:none;white-space:pre-line;font-size:17px;margin:16px 0}
+#greeting small{color:#123bff}
+#greeting button{position:sticky;top:10px;float:right;margin:10px 10px -54px -54px;z-index:5;width:42px;height:42px;background:#edf2ff;color:#060c24;border:none;border-radius:50%;font-size:26px;cursor:pointer}
+@media(max-width:750px){#fest{margin:0 auto 18px;width:min(88vw,420px);gap:10px}#fest img{width:64px;height:66px}#fest strong{font-size:16px}#fest em{font-size:12px}#fest:not([hidden])~.art{grid-row:6}#fest:not([hidden])~.note{grid-row:7}#greeting article{display:flex;flex-direction:column-reverse}#greeting section{padding:30px 22px 10px}#greeting h2{font-size:28px}#greeting p{font-size:16px}}
 </style></head>
 <body>
 <header><div class="logo"><svg viewBox="0 0 100 74" aria-hidden="true"><path d="M0 74h31l29-35H29zM40 35h30L99 0H69z"/></svg>Xellens Agency</div><small>Digitalbyrå i Helsingborg</small></header>
+<dialog id="greeting" aria-labelledby="festTitle"><button aria-label="Stäng" autofocus>×</button><article><img alt=""><section><small>Xellens Agency</small><h2 id="festTitle"></h2><p></p></section></article></dialog>
 <main>
+<button id="fest" hidden aria-haspopup="dialog"><img alt=""><span><strong></strong><em>Läs vår hälsning</em></span><span aria-hidden="true">↗</span></button>
 <h1>Vår nya hemsida<br>lanseras <b>2027.</b></h1>
 <div class="clock">
 <time datetime="2027-01-01T00:00:00+01:00">1 januari 2027 · kl. 00.00 svensk tid</time>
@@ -79,10 +98,46 @@ const units=['Dagar','Timmar','Minuter','Sekunder'].map(label=>{
 })
 const note=document.querySelector('.note')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&note.open){note.open=false;note.querySelector('summary').focus()}})
+const cards=[
+ ['2026-12-24','jul','God jul!',`Till våra kunder, samarbetspartners och alla er som följer oss – vi önskar er en riktigt god jul!
+
+Vi hoppas att ni får några härliga dagar med tid för varandra och det ni tycker om.
+
+Tack för att ni är med på vår resa. Vi ser fram emot att visa er vad vi har arbetat med inför 2027.
+
+Varma julhälsningar från oss på Xellens Agency`],
+ ['2026-12-29','tack','Tack för 2026!',`Tack för alla idéer, möten och samarbeten under året. Och framför allt, tack för förtroendet att få arbeta med era projekt.
+
+Under hösten har vi också arbetat med vår egen nya grafiska profil, vår hemsida och en kundportal där ni ska kunna följa era projekt.
+
+Den 1 januari 2027 planerar vi att öppna den nya hemsidan. Vi längtar efter att få visa er runt!`],
+ ['2026-12-31','nyar','Gott nytt år!',`I morgon är det dags att visa upp vår nya hemsida. Vi hoppas att ni vill börja det nya året med att titta in hos oss!
+
+Till alla kunder, samarbetspartners och följare – vi önskar er ett fantastiskt 2027 med glädje och nya möjligheter.
+
+Gott nytt år från oss på Xellens Agency!`]
+].map(([day,...rest])=>[Date.parse(day+'T00:00:00+01:00'),...rest])
+const fest=document.getElementById('fest'), greeting=document.getElementById('greeting')
+fest.onclick=()=>greeting.showModal()
+greeting.querySelector('button').onclick=()=>greeting.close()
+greeting.onclick=e=>{if(e.target===greeting)greeting.close()}
+let last
+function holiday(now){
+ const card=now<target?cards.filter(c=>now>=c[0]).pop():undefined
+ if(card===last)return
+ last=card
+ greeting.close()
+ fest.hidden=!card
+ if(!card)return
+ const [,file,title,copy]=card
+ fest.querySelector('strong').textContent=greeting.querySelector('h2').textContent=title
+ greeting.querySelector('p').textContent=copy
+ fest.querySelector('img').src=greeting.querySelector('img').src='/lansering/'+file+'.webp'
+}
 let scheduled
 function tick(){
  clearTimeout(scheduled)
- const ms=target-Date.now()
+ const now=Date.now();holiday(now);const ms=target-now
  if(ms<=0){
   clock.hidden=true
   document.querySelector('h1').innerHTML='Välkommen till<br><b>Xellens Agency</b>'
